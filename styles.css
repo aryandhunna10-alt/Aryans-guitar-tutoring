@@ -1,0 +1,84 @@
+/* Aryan's Guitar Tutoring — site styles */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1A1530;background:#FBF9FF}
+img{max-width:100%;display:block}
+a{color:#7C3AED}a:hover{color:#5B21B6}
+[hidden]{display:none !important}
+.disp{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+
+/* Nav */
+.navlink{color:#3B3254;text-decoration:none;font-weight:600;font-size:15px;padding:10px 4px;transition:color .2s}
+.navlink:hover{color:#7C3AED}
+.menu-toggle{display:none;width:46px;height:46px;border-radius:50%;border:2px solid #DDD0FB;background:#fff;color:#4C1D95;cursor:pointer;align-items:center;justify-content:center}
+@media (max-width:1020px){
+  .menu-toggle{display:inline-flex}
+  .nav-links,.nav-ctas{display:none !important;width:100%}
+  .nav-open .nav-links{display:flex !important;flex-direction:column;align-items:flex-start;gap:0 !important;padding-top:8px}
+  .nav-open .nav-ctas{display:flex !important;padding-bottom:8px}
+  .nav-open .nav-links .navlink{width:100%;padding:12px 4px;border-bottom:1px solid #EDE7FB}
+}
+
+/* Buttons */
+.btn-p{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 10px 30px -8px rgba(124,58,237,.6);transition:transform .25s,box-shadow .25s,opacity .25s;font-family:inherit}
+.btn-p:hover{color:#fff;transform:translateY(-3px);box-shadow:0 18px 40px -10px rgba(124,58,237,.75)}
+.btn-p[disabled]{opacity:.7;cursor:wait;transform:none}
+.btn-s{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;background:#fff;color:#4C1D95;font-weight:700;font-size:16px;text-decoration:none;border:2px solid #DDD0FB;cursor:pointer;transition:transform .25s,border-color .25s,background .25s;font-family:inherit}
+.btn-s:hover{color:#4C1D95;transform:translateY(-3px);border-color:#8B5CF6;background:#F6F1FF}
+
+/* Cards */
+.card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -24px rgba(76,29,149,.35)}
+.card:hover .ic{background:linear-gradient(135deg,#8B5CF6,#6D28D9);color:#fff}
+.ic{transition:background .3s,color .3s}
+
+/* Motion */
+.float1{animation:fl 7s ease-in-out infinite}
+.float2{animation:fl 9s ease-in-out infinite reverse}
+.float3{animation:fl 6s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.46s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Forms */
+.field{width:100%;min-height:52px;padding:0 18px;border-radius:14px;border:2px solid #E4DAFB;background:#fff;font-size:16px;font-family:inherit;color:#1A1530;transition:border-color .2s,box-shadow .2s}
+.field:focus{outline:none;border-color:#8B5CF6;box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+.field-dk{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff}
+.field-dk::placeholder{color:#C9B8F5}
+textarea.field{padding:14px 18px;min-height:120px;resize:vertical}
+
+/* FAQ */
+.faqbtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:18px 24px;background:none;border:0;cursor:pointer;text-align:left;font-family:inherit;font-size:18px;font-weight:700;color:#1A1530}
+.faqbtn:hover{color:#6D28D9}
+.faq{border-radius:22px;background:#fff;border:1px solid #EDE7FB;box-shadow:0 10px 30px -24px rgba(76,29,149,.4);overflow:hidden;transition:border-color .25s}
+.faq-sign{flex:none;width:36px;height:36px;border-radius:50%;background:#EDE7FB;color:#6D28D9;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;line-height:1;transition:background .25s,color .25s,transform .25s}
+.faq-a{margin:0;padding:0 24px 24px;font-size:16px;line-height:1.7;color:#4A4361}
+.faq.open{border-color:#C4B5FD}
+.faq.open .faq-sign{background:#7C3AED;color:#fff;transform:rotate(45deg)}
+
+/* Book mockup */
+.book{transform:perspective(1200px) rotateY(-22deg) rotateX(6deg);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.book:hover{transform:perspective(1200px) rotateY(-8deg) rotateX(2deg) translateY(-6px)}
+
+/* Photos: drop images into /images and they cover the placeholder */
+.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+
+/* Small screens */
+@media (max-width:600px){
+  .hero-visual{height:420px !important}
+  .hero-visual .disc{left:10px !important;top:30px !important;width:340px !important;height:340px !important}
+  .hero-visual .disc svg{width:300px;height:300px}
+  .hero-visual .bubble{width:120px !important;height:120px !important}
+  .about-visual{height:400px !important}
+  .about-visual .about-main{width:320px !important;height:320px !important}
+  .about-visual .about-small{width:150px !important;height:150px !important}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
