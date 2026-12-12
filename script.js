@@ -56,6 +56,23 @@ function setupForm(formId, successId, nameField, nameMsg, onSuccess) {
     if (!name) { err.textContent = nameMsg; err.hidden = false; return; }
     if (!validEmail(email)) { err.textContent = 'Please enter a valid email address.'; err.hidden = false; return; }
 
+    // Booking form: check date and time, and send them in a readable format
+    let when = '';
+    const dateEl = form.querySelector('#pref-date');
+    const timeEl = form.querySelector('#pref-time');
+    if (dateEl && timeEl) {
+      if (!dateEl.value) { err.textContent = 'Please choose a preferred date.'; err.hidden = false; return; }
+      if (dateEl.min && dateEl.value < dateEl.min) { err.textContent = 'Please choose a date from today onwards.'; err.hidden = false; return; }
+      if (!timeEl.value) { err.textContent = 'Please choose a preferred time.'; err.hidden = false; return; }
+      const d = new Date(dateEl.value + 'T' + timeEl.value);
+      const day = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const time = d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '');
+      data.set('preferred_date', day);
+      data.set('preferred_time', time);
+      when = day + ' at ' + time;
+    }
+    data.delete('redirect'); // stay on this page and show the thank-you message here
+
     const key = data.get('access_key') || '';
     if (key && !key.startsWith('YOUR_')) {
       btn.disabled = true;
@@ -75,6 +92,7 @@ function setupForm(formId, successId, nameField, nameMsg, onSuccess) {
 
     success.querySelectorAll('[data-fill="name"]').forEach(el => el.textContent = name.split(' ')[0]);
     success.querySelectorAll('[data-fill="email"]').forEach(el => el.textContent = email);
+    success.querySelectorAll('[data-fill="when"]').forEach(el => el.textContent = when || 'your lesson');
     form.hidden = true;
     success.hidden = false;
     if (onSuccess) onSuccess();
@@ -101,6 +119,13 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 } else {
   document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+}
+
+// ---- Earliest bookable date is today ----
+const prefDate = document.getElementById('pref-date');
+if (prefDate) {
+  const t = new Date();
+  prefDate.min = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
 }
 
 // ---- Footer year ----

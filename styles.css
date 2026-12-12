@@ -48,6 +48,8 @@ a{color:#7C3AED}a:hover{color:#5B21B6}
 .field:focus{outline:none;border-color:#8B5CF6;box-shadow:0 0 0 4px rgba(139,92,246,.18)}
 .field-dk{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff}
 .field-dk::placeholder{color:#C9B8F5}
+.field-dk{color-scheme:dark}
+.field-dk::-webkit-calendar-picker-indicator{filter:invert(.8) sepia(1) hue-rotate(220deg);cursor:pointer}
 textarea.field{padding:14px 18px;min-height:120px;resize:vertical}
 
 /* FAQ */
