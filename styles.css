@@ -40,8 +40,8 @@ a{color:#7C3AED}a:hover{color:#5B21B6}
 .rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.34s}.d4{animation-delay:.46s}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
 
 /* Forms */
 .field{width:100%;min-height:52px;padding:0 18px;border-radius:14px;border:2px solid #E4DAFB;background:#fff;font-size:16px;font-family:inherit;color:#1A1530;transition:border-color .2s,box-shadow .2s}
@@ -85,5 +85,5 @@ textarea.field{padding:14px 18px;min-height:120px;resize:vertical}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none}
+  .js .reveal{opacity:1;transform:none}
 }

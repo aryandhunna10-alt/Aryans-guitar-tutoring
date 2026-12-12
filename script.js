@@ -112,6 +112,10 @@ setupForm('guide-form', 'guide-success', 'firstName', 'Please add your first nam
 setupForm('book-form', 'book-success', 'name', 'Please add your name.');
 
 // ---- Fade sections in as you scroll ----
+// Sections are only hidden once this script is running, and a safety timer
+// shows everything after a few seconds, so content can never stay blank.
+document.documentElement.classList.add('js');
+setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')), 3000);
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
