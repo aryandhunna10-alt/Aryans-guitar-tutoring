@@ -52,6 +52,31 @@ a{color:#7C3AED}a:hover{color:#5B21B6}
 .field-dk::-webkit-calendar-picker-indicator{filter:invert(.8) sepia(1) hue-rotate(220deg);cursor:pointer}
 textarea.field{padding:14px 18px;min-height:120px;resize:vertical}
 
+/* Booking calendar + time slots */
+.picker{border:0;margin:0;padding:0;min-width:0}
+.picker legend{padding:0;margin-bottom:8px;font-size:14px;font-weight:700;color:#E9DFFF}
+.cal{border-radius:18px;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);padding:14px}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-month{font-size:18px;font-weight:800;color:#fff}
+.cal-nav{width:44px;height:44px;border-radius:50%;border:0;background:rgba(196,181,253,.14);color:#E9DFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s}
+.cal-nav:hover:not([disabled]){background:rgba(196,181,253,.3)}
+.cal-nav[disabled]{opacity:.3;cursor:default}
+.cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-week span{font-size:12px;font-weight:700;color:#B9A8E8;padding:4px 0}
+.cal-day{height:44px;border-radius:12px;border:0;background:transparent;color:#fff;font:600 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .15s,transform .15s}
+.cal-day:hover:not([disabled]){background:rgba(196,181,253,.2)}
+.cal-day[disabled]{color:rgba(233,223,255,.28);cursor:default}
+.cal-day.today{box-shadow:inset 0 0 0 2px rgba(196,181,253,.45)}
+.cal-day[aria-pressed="true"]{background:linear-gradient(135deg,#A78BFA,#7C3AED);box-shadow:0 8px 20px -6px rgba(139,92,246,.8)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{min-height:44px;border-radius:999px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:600 15px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .15s,border-color .15s}
+.slot:hover{border-color:#A78BFA}
+.slot[aria-pressed="true"]{background:linear-gradient(135deg,#A78BFA,#7C3AED);border-color:transparent;box-shadow:0 8px 20px -6px rgba(139,92,246,.8)}
+.cal-day:focus-visible,.slot:focus-visible,.cal-nav:focus-visible{outline:3px solid #C4B5FD;outline-offset:2px}
+.pick-summary{margin:0;font-size:14px;color:#C9B8F5}
+.pick-summary b{color:#fff}
+@media (max-width:420px){.slots{grid-template-columns:repeat(3,1fr)}}
+
 /* FAQ */
 .faqbtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:18px 24px;background:none;border:0;cursor:pointer;text-align:left;font-family:inherit;font-size:18px;font-weight:700;color:#1A1530}
 .faqbtn:hover{color:#6D28D9}

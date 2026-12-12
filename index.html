@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Aryan's Guitar Tutoring","description":"One-to-one electric guitar lessons for beginners in Wolverhampton.","url":"https://aryansguitartutoring.co.uk/","logo":"https://aryansguitartutoring.co.uk/logo/logo-mark-512.png","areaServed":"Wolverhampton","address":{"@type":"PostalAddress","addressLocality":"Wolverhampton","addressCountry":"GB"},"priceRange":"£10"}</script>
 </head>
 <body>
@@ -556,14 +556,38 @@ Get in Touch</a>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; color: #E9DFFF">Email address
 <input class="field field-dk" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
 </label>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; color: #E9DFFF">Preferred date
-<input class="field field-dk" type="date" name="preferred_date" id="pref-date" required>
-</label>
-<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; color: #E9DFFF">Preferred time
-<input class="field field-dk" type="time" name="preferred_time" id="pref-time" min="08:00" max="21:00" step="900" required>
-</label>
+<input type="hidden" name="preferred_date" id="pref-date">
+<input type="hidden" name="preferred_time" id="pref-time">
+<fieldset class="picker">
+<legend>Preferred date</legend>
+<div class="cal" id="cal">
+<div class="cal-head">
+<button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
+<span class="cal-month disp" id="cal-month" aria-live="polite"></span>
+<button type="button" class="cal-nav" id="cal-next" aria-label="Next month"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
 </div>
+<div class="cal-week" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+<div class="cal-grid" id="cal-grid"></div>
+</div>
+</fieldset>
+<fieldset class="picker">
+<legend>Preferred time</legend>
+<div class="slots" id="slots">
+<button type="button" class="slot" data-time="09:00" aria-pressed="false">9am</button>
+<button type="button" class="slot" data-time="10:00" aria-pressed="false">10am</button>
+<button type="button" class="slot" data-time="11:00" aria-pressed="false">11am</button>
+<button type="button" class="slot" data-time="12:00" aria-pressed="false">12pm</button>
+<button type="button" class="slot" data-time="13:00" aria-pressed="false">1pm</button>
+<button type="button" class="slot" data-time="14:00" aria-pressed="false">2pm</button>
+<button type="button" class="slot" data-time="15:00" aria-pressed="false">3pm</button>
+<button type="button" class="slot" data-time="16:00" aria-pressed="false">4pm</button>
+<button type="button" class="slot" data-time="17:00" aria-pressed="false">5pm</button>
+<button type="button" class="slot" data-time="18:00" aria-pressed="false">6pm</button>
+<button type="button" class="slot" data-time="19:00" aria-pressed="false">7pm</button>
+<button type="button" class="slot" data-time="20:00" aria-pressed="false">8pm</button>
+</div>
+</fieldset>
+<p class="pick-summary" id="pick-summary" aria-live="polite">Choose a date and time above.</p>
 <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; color: #E9DFFF">Anything you'd like me to know?
 <textarea class="field field-dk" name="message" rows="4" placeholder="e.g. I've never played before and I'd love to learn some rock songs."></textarea>
 </label>
@@ -623,6 +647,6 @@ Get in Touch</a>
 </div>
 </footer>
 
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>

@@ -61,12 +61,11 @@ function setupForm(formId, successId, nameField, nameMsg, onSuccess) {
     const dateEl = form.querySelector('#pref-date');
     const timeEl = form.querySelector('#pref-time');
     if (dateEl && timeEl) {
-      if (!dateEl.value) { err.textContent = 'Please choose a preferred date.'; err.hidden = false; return; }
-      if (dateEl.min && dateEl.value < dateEl.min) { err.textContent = 'Please choose a date from today onwards.'; err.hidden = false; return; }
-      if (!timeEl.value) { err.textContent = 'Please choose a preferred time.'; err.hidden = false; return; }
+      if (!dateEl.value) { err.textContent = 'Please pick a date on the calendar.'; err.hidden = false; return; }
+      if (!timeEl.value) { err.textContent = 'Please pick a time.'; err.hidden = false; return; }
       const d = new Date(dateEl.value + 'T' + timeEl.value);
       const day = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      const time = d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '');
+      const time = d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '').replace(':00', '');
       data.set('preferred_date', day);
       data.set('preferred_time', time);
       when = day + ' at ' + time;
@@ -125,12 +124,74 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
 }
 
-// ---- Earliest bookable date is today ----
-const prefDate = document.getElementById('pref-date');
-if (prefDate) {
-  const t = new Date();
-  prefDate.min = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
-}
+// ---- Booking calendar + time slots ----
+(function () {
+  const grid = document.getElementById('cal-grid');
+  if (!grid) return;
+  const monthEl = document.getElementById('cal-month');
+  const prev = document.getElementById('cal-prev');
+  const next = document.getElementById('cal-next');
+  const dateInput = document.getElementById('pref-date');
+  const timeInput = document.getElementById('pref-time');
+  const summary = document.getElementById('pick-summary');
+  const err = document.querySelector('#book-form [role="alert"]');
+  const MONTHS_AHEAD = 3;
+
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  let view = new Date(today.getFullYear(), today.getMonth(), 1);
+  const lastView = new Date(today.getFullYear(), today.getMonth() + MONTHS_AHEAD, 1);
+
+  function updateSummary() {
+    if (err) err.hidden = true;
+    const parts = [];
+    if (dateInput.value) {
+      parts.push(new Date(dateInput.value + 'T00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }));
+    }
+    const slot = document.querySelector('.slot[aria-pressed="true"]');
+    if (slot) parts.push(slot.textContent);
+    summary.innerHTML = parts.length ? 'Your choice: <b>' + parts.join(' at ') + '</b>' : 'Choose a date and time above.';
+  }
+
+  function render() {
+    monthEl.textContent = view.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    prev.disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+    next.disabled = view >= lastView;
+    grid.textContent = '';
+    const offset = (view.getDay() + 6) % 7; // Monday first
+    for (let i = 0; i < offset; i++) grid.appendChild(document.createElement('span'));
+    const days = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+    for (let d = 1; d <= days; d++) {
+      const date = new Date(view.getFullYear(), view.getMonth(), d);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'cal-day' + (date.getTime() === today.getTime() ? ' today' : '');
+      b.textContent = d;
+      b.setAttribute('aria-label', date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }));
+      b.setAttribute('aria-pressed', dateInput.value === iso(date) ? 'true' : 'false');
+      if (date < today) b.disabled = true;
+      b.addEventListener('click', () => {
+        dateInput.value = iso(date);
+        grid.querySelectorAll('.cal-day').forEach(x => x.setAttribute('aria-pressed', 'false'));
+        b.setAttribute('aria-pressed', 'true');
+        updateSummary();
+      });
+      grid.appendChild(b);
+    }
+  }
+
+  prev.addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); render(); });
+  next.addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); render(); });
+
+  document.querySelectorAll('.slot').forEach(s => s.addEventListener('click', () => {
+    document.querySelectorAll('.slot').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    s.setAttribute('aria-pressed', 'true');
+    timeInput.value = s.dataset.time;
+    updateSummary();
+  }));
+
+  render();
+})();
 
 // ---- Footer year ----
 const yr = document.getElementById('year');
